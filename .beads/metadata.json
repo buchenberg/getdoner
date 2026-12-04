@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "getdoner",
+  "project_id": "02d13840-f804-403b-ad13-fe67e0fead60"
+}
