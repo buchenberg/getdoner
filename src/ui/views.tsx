@@ -30,7 +30,9 @@ export function InboxView() {
     setNotes('');
   };
 
-  const openItems = m.openItems(m.itemsInList(data, 'inbox'));
+  const inboxItems = m.itemsInList(data, 'inbox');
+  const openItems = m.openItems(inboxItems);
+  const doneItems = inboxItems.filter((i) => i.status === 'done');
 
   return (
     <section aria-labelledby="page-title">
@@ -56,14 +58,30 @@ export function InboxView() {
           Add
         </button>
       </form>
-      {openItems.length === 0 ? (
+      {openItems.length === 0 && doneItems.length === 0 ? (
         <EmptyState>Inbox is empty. Capture anything on your mind — process it later.</EmptyState>
       ) : (
-        <ul className="m-0 flex list-none flex-col gap-2 p-0">
-          {openItems.map((item) => (
-            <ItemRow key={item.id} item={item} data={data} onClarify={setClarifying} />
-          ))}
-        </ul>
+        <>
+          {openItems.length > 0 && (
+            <ul className="m-0 flex list-none flex-col gap-2 p-0">
+              {openItems.map((item) => (
+                <ItemRow key={item.id} item={item} data={data} onClarify={setClarifying} />
+              ))}
+            </ul>
+          )}
+          {doneItems.length > 0 && (
+            <>
+              <h2 className="mt-6 mb-2 text-sm font-semibold uppercase tracking-wide text-muted">
+                Completed ({doneItems.length})
+              </h2>
+              <ul className="m-0 flex list-none flex-col gap-2 p-0">
+                {doneItems.map((item) => (
+                  <ItemRow key={item.id} item={item} data={data} />
+                ))}
+              </ul>
+            </>
+          )}
+        </>
       )}
       {clarifying && <ClarifyDialog item={clarifying} onClose={() => setClarifying(null)} />}
     </section>
