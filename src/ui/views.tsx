@@ -3,6 +3,7 @@ import { type GtdData, type Item, type ListId } from '../domain/types';
 import * as m from '../domain/model';
 import { exportData, mergeImport, parseImport, replaceImport } from '../domain/backup';
 import { getStore, navigate, useGtd, type Route } from './hooks';
+import { webMcpStatus } from '../webmcp/gtdTools';
 import {
   ConfirmButton,
   EmptyState,
@@ -542,6 +543,19 @@ export function SettingsView() {
       {message && (
         <p className="alert alert-success" role="status">
           {message}
+        </p>
+      )}
+
+      <h2 className="mt-6 mb-2 text-lg font-semibold">Agent tools (WebMCP)</h2>
+      {webMcpStatus().supported ? (
+        <p className="alert alert-success" role="status">
+          WebMCP is active in this browser. Registered tools: {webMcpStatus().registered.join(', ')}.
+        </p>
+      ) : (
+        <p className="alert alert-info" role="status">
+          WebMCP is not available in this browser, so agent tools are not registered. This needs a
+          Chrome version with the WebMCP flag or origin trial enabled. The app works normally
+          without it.
         </p>
       )}
 

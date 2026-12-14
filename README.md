@@ -61,6 +61,28 @@ Open **Settings** to:
   - *Replace* — the imported backup replaces all current data.
 - Review per-list storage counts and erase all data (with confirmation).
 
+## Agent tools (WebMCP)
+
+The app registers its core workflow as [WebMCP](https://developer.chrome.com/docs/ai/webmcp)
+tools on `document.modelContext`, so an AI agent running in the browser can
+capture, organize, and review items on your behalf:
+
+| Tool | What it does |
+| --- | --- |
+| `capture_item` | Add an item to the inbox. |
+| `list_items` | Read/search items by list, status, or query. |
+| `complete_item` | Complete an item by id or unambiguous title. |
+| `create_project` | Create a project with its first next action. |
+| `move_item_to_list` | Move an item to any list with list-specific fields. |
+| `open_weekly_review` | Navigate to the review and report counts. |
+
+WebMCP is an experimental Chrome feature (flag `chrome://flags/#enable-webmcp-testing`,
+or the origin trial) and the registration is a progressive enhancement: on
+browsers without it, nothing happens and the app works normally. The Settings
+page shows whether the tools are registered. Read-only tools are annotated
+`readOnlyHint`; tools that return user content are annotated
+`untrustedContentHint` so agents handle output safely.
+
 ## Architecture
 
 ```
