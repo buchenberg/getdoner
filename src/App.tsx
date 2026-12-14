@@ -107,6 +107,9 @@ export default function App() {
           <NavLink href="#/settings" active={current === 'settings'} onNavigate={closeNav}>
             Settings
           </NavLink>
+          <NavLink href="#/about" active={current === 'about'} onNavigate={closeNav}>
+            About
+          </NavLink>
         </nav>
       </aside>
       <div className="min-w-0 flex-1">

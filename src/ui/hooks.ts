@@ -31,7 +31,8 @@ export type Route =
   | { page: 'reference' }
   | { page: 'trash' }
   | { page: 'review' }
-  | { page: 'settings' };
+  | { page: 'settings' }
+  | { page: 'about' };
 
 export function parseHash(hash: string): Route {
   const path = hash.replace(/^#\/?/, '').split('?')[0];
@@ -58,6 +59,8 @@ export function parseHash(hash: string): Route {
       return { page: 'review' };
     case 'settings':
       return { page: 'settings' };
+    case 'about':
+      return { page: 'about' };
     default:
       return { page: 'inbox' };
   }

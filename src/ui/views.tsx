@@ -587,6 +587,70 @@ export function SettingsView() {
   );
 }
 
+// ---- About ------------------------------------------------------------------------
+
+const REPO_URL = 'https://github.com/buchenberg/getdoner';
+const PLAN_URL = `${REPO_URL}/blob/main/docs/gtd-app-plan.md`;
+
+export function AboutView() {
+  return (
+    <section aria-labelledby="page-title">
+      <h1 className="mb-4 mt-2 text-2xl font-bold">About getdoner</h1>
+
+      <p className="mb-6">
+        getdoner is a single-user, client-only app for practicing{' '}
+        <a href="https://gettingthingsdone.com/">Getting Things Done</a>. Capture everything into
+        the inbox, clarify each item into the right list, work your next actions, and review
+        weekly.
+      </p>
+
+      <h2 className="mt-6 mb-2 text-lg font-semibold">The workflow</h2>
+      <ul className="list-disc pl-6">
+        <li>
+          <strong>Capture</strong> anything on your mind into the inbox.
+        </li>
+        <li>
+          <strong>Clarify</strong>: is it actionable? One step? Someone else's? The clarify flow
+          moves it to Next Actions, a Project, Waiting For, Someday/Maybe, Reference, or Trash.
+        </li>
+        <li>
+          <strong>Organize</strong> next actions with contexts like <code>@computer</code> or{' '}
+          <code>@errands</code>; park dated items on the calendar; track delegated work in
+          Waiting For with follow-up dates.
+        </li>
+        <li>
+          <strong>Review</strong> weekly: the guided checklist covers every list, stalled projects,
+          and overdue follow-ups.
+        </li>
+      </ul>
+
+      <h2 className="mt-6 mb-2 text-lg font-semibold">Where your data lives</h2>
+      <p>
+        Entirely in this browser's local storage. There is no backend, no account, and no tracking —
+        which also means no sync across devices, and clearing browser data deletes everything.
+        Export a backup regularly from <a href="#/settings">Settings</a>.
+      </p>
+
+      <h2 className="mt-6 mb-2 text-lg font-semibold">Agent tools (WebMCP)</h2>
+      <p>
+        In a browser with <a href="https://developer.chrome.com/docs/ai/webmcp/">WebMCP</a> enabled,
+        this app registers tools (capture, list, complete, create project, move, review) that
+        browser-based AI agents can use to work your lists. It is a progressive enhancement: the
+        app is fully functional without it. Status is shown in{' '}
+        <a href="#/settings">Settings</a>.
+      </p>
+
+      <h2 className="mt-6 mb-2 text-lg font-semibold">Built with</h2>
+      <p>
+        React 18, TypeScript, Vite, and Tailwind CSS. The GTD domain logic (model, storage,
+        backup) is framework-free and tested with Vitest. Development notes live in the{' '}
+        <a href={REPO_URL}>GitHub repository</a>, and the original design plan is on GitHub at{' '}
+        <a href={PLAN_URL}>docs/gtd-app-plan.md</a>.
+      </p>
+    </section>
+  );
+}
+
 // ---- Route dispatcher -------------------------------------------------------------
 
 export function RouteView({ route }: { route: Route }) {
@@ -613,5 +677,7 @@ export function RouteView({ route }: { route: Route }) {
       return <ReviewView />;
     case 'settings':
       return <SettingsView />;
+    case 'about':
+      return <AboutView />;
   }
 }
