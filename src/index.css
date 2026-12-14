@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-bg: #f6f6f4;
+  --color-surface: #ffffff;
+  --color-ink: #24292f;
+  --color-muted: #6e7781;
+  --color-line: #d8dee4;
+  --color-accent: #1f6feb;
+  --color-accent-ink: #ffffff;
+  --color-danger: #cf222e;
+  --color-warnbg: #fff8c5;
+  --color-errorbg: #ffebe9;
+  --color-successbg: #dafbe1;
+  --color-infobg: #ddf4ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0d1117;
+    --color-surface: #161b22;
+    --color-ink: #e6edf3;
+    --color-muted: #8b949e;
+    --color-line: #30363d;
+    --color-accent: #388bfd;
+    --color-danger: #f85149;
+    --color-warnbg: #2d2a1a;
+    --color-errorbg: #3d1d20;
+    --color-successbg: #12261e;
+    --color-infobg: #121d2b;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-bg font-sans text-ink;
+    line-height: 1.5;
+  }
+
+  input,
+  textarea,
+  select {
+    @apply w-full rounded-md border border-line bg-surface px-2.5 py-1.5 font-sans text-ink;
+  }
+
+  input[type='checkbox'] {
+    @apply h-4.5 w-4.5;
+    accent-color: var(--color-accent);
+  }
+
+  input[type='radio'] {
+    @apply w-4;
+    accent-color: var(--color-accent);
+  }
+
+  fieldset {
+    @apply rounded-lg border border-line;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply cursor-pointer rounded-md border border-line bg-surface px-3 py-1.5 font-sans text-ink hover:border-muted disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply border-accent bg-accent text-accent-ink;
+  }
+
+  .btn-danger {
+    @apply text-danger;
+  }
+
+  .btn-danger-solid {
+    @apply border-danger bg-danger text-white;
+  }
+
+  .btn-small {
+    @apply px-2 py-1 text-sm;
+  }
+
+  .chip {
+    @apply cursor-pointer rounded-full border border-line bg-surface px-2.5 py-0.5 font-sans text-sm text-ink;
+  }
+
+  .chip-active {
+    @apply border-accent bg-accent text-accent-ink;
+  }
+
+  .alert {
+    @apply my-2 rounded-lg px-3 py-2.5;
+  }
+
+  .alert-error {
+    @apply bg-errorbg;
+  }
+
+  .alert-warn {
+    @apply bg-warnbg;
+  }
+
+  .alert-info {
+    @apply bg-infobg;
+  }
+
+  .alert-success {
+    @apply bg-successbg;
+  }
+}
